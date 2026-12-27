@@ -51,9 +51,14 @@ test('full game', async (t) => {
   assert.ok(ann.last.isLeader && !bob.last.isLeader);
 
   bob.send({ type: 'next', phase: 'lobby' }); // not the leader: ignored
+  assert.equal(tv.last.sound, true);
+  bob.send({ type: 'sound', on: false }); // not the leader: ignored
   ann.send({ type: 'pick', id: made.id });
   await until(() => tv.last.pack.id === made.id, 'pick');
   assert.equal(tv.last.phase, 'lobby');
+  assert.equal(tv.last.sound, true);
+  ann.send({ type: 'sound', on: false });
+  await until(() => tv.last.sound === false, 'mute');
   ann.send({ type: 'next', phase: 'lobby' });
   await until(() => ann.last.phase === 'answer' && bob.last.phase === 'answer', 'answer');
   ann.send({ type: 'answer', q: 0, choice: 1 });

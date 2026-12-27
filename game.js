@@ -38,6 +38,7 @@ export class Room {
     this.q = -1;
     this.quiz = null;
     this.packList = [];
+    this.sound = true;
     this.timer = null;
     this.endsAt = 0;
     this.lastActive = Date.now();
@@ -111,6 +112,9 @@ export class Room {
       this.push();
     } else if (msg.type === 'pick' && this.phase === 'lobby') {
       if (this.packList.some((p) => p.id === msg.id)) { this.packId = msg.id; this.push(); }
+    } else if (msg.type === 'sound') {
+      this.sound = !!msg.on;
+      this.push();
     } else if (msg.type === 'kick') {
       const p = this.players.find((x) => x.id === msg.id);
       if (p && p !== role) this.kick(p);
@@ -208,7 +212,7 @@ export class Room {
   }
 
   shared() {
-    const s = { type: 'state', phase: this.phase, code: this.code, q: this.q };
+    const s = { type: 'state', phase: this.phase, code: this.code, q: this.q, sound: this.sound };
     if (this.phase === 'lobby') {
       s.pack = this.packList.find((p) => p.id === this.packId) ?? null;
       return s;

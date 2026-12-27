@@ -1,9 +1,13 @@
 import { el, show, store, connect, timerBar, LETTERS } from './common.js';
+import * as sound from './sound.js';
 
 const app = document.getElementById('app');
 const offline = document.getElementById('offline');
 let state = null;
 let drawn = '';
+let woke = false;
+
+sound.init(() => { if (state?.phase === 'lobby') draw(); });
 
 const net = connect({
   hello: () => ({ type: 'tv', origin: location.origin, ...(store.get('tv') || {}) }),
@@ -12,17 +16,26 @@ const net = connect({
     if (m.type === 'error') return show(app, el('h1', {}, m.message));
     state = m;
     store.set('tv', { code: m.code, token: m.token });
+    sound.update(m);
     draw();
   },
 });
 
 // Optional: OK on the remote, or Enter / Space on a keyboard, also moves the game on.
 document.addEventListener('keydown', (e) => {
-  if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && state) {
-    e.preventDefault();
+  const go = e.key === 'Enter' || e.key === ' ';
+  if (go) e.preventDefault();
+  if (sound.blocked()) {
+    sound.unlock();
+    // The first press only turns on sound, so it can't also start the game.
+    if (go && !woke) { woke = true; return; }
+  }
+  if (go && !e.repeat && state) {
     net.send({ type: 'next', phase: state.phase, q: state.q });
   }
 });
+
+document.addEventListener('click', () => { if (sound.blocked()) sound.unlock(); });
 
 const heading = (text) => el('h1', { class: text.length > 110 ? 'long longer' : text.length > 70 ? 'long' : '' }, text);
 const top = (right) => el('div', { class: 'top muted' }, el('span', {}, `${state.title}: question ${state.q + 1} of ${state.total}`), right);
@@ -73,6 +86,7 @@ const screens = {
         el('p', {}, !n ? 'The first person to join runs the game from their phone.'
           : `${state.leader || 'Nobody'} is running the game.`),
         state.pack && el('p', { class: 'muted' }, `Up next: ${state.pack.title}, ${state.pack.count} question${state.pack.count === 1 ? '' : 's'}`),
+        sound.blocked() && el('p', { class: 'sound' }, '🔇 For sound, press OK on the remote or click anywhere.'),
         local && el('div', { class: 'warn' }, 'Phones can’t reach “localhost”. Open this page using your server’s network address instead, like http://192.168.1.50:3000'),
         el('div', { class: 'crowd' }, state.players.map((p) => el('div', { class: `chip ${p.online ? '' : 'off'}` }, `${p.face} ${p.name}`)))));
   },

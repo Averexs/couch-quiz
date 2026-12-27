@@ -69,6 +69,10 @@ To build the image yourself, run `docker build -t ghcr.io/averexs/couch-quiz:lat
 
 The proxy must pass WebSocket connections on `/ws`. Set `PUBLIC_URL` to your public address, and set `ADMIN_PASSWORD` if the site can be reached from the internet.
 
+## Sound
+
+The TV plays the sounds. Browsers keep a page silent until someone interacts with it, so press OK on the remote (or click the page) once after opening it. The person running the game can turn sound off from their phone.
+
 ## Good to know
 
 - Games live in memory, so restarting the container ends any game in progress. Quizzes are kept.

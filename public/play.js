@@ -64,6 +64,7 @@ const send = (m) => net.send(m);
 const next = (label, disabled) => el('button', { class: 'btn', disabled, onclick: () => send({ type: 'next', phase: state.phase, q: state.q }) }, label);
 const meta = () => el('div', { class: 'meta' }, el('span', {}, `${state.me.face} ${state.me.name}`), el('span', {}, state.me.score.toLocaleString()));
 const endGame = () => state.isLeader && el('button', { class: 'btn quiet', onclick: () => { if (confirm('End the game now and show the final scores?')) send({ type: 'end' }); } }, 'End game');
+const soundToggle = () => state.isLeader && el('button', { class: 'btn quiet', onclick: () => send({ type: 'sound', on: !state.sound }) }, state.sound ? 'Turn TV sound off' : 'Turn TV sound on');
 const ordinal = (n) => { const t = n % 100; return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
 
 function draw() {
@@ -91,7 +92,7 @@ const screens = {
       el('ul', { class: 'people' }, state.others.map((p) => el('li', {}, `${p.face} ${p.name}`,
         el('button', { 'aria-label': `Remove ${p.name}`, onclick: () => send({ type: 'kick', id: p.id }) }, 'Remove'))))),
     el('a', { class: 'btn quiet', href: '/edit', target: '_blank', style: 'text-align:center' }, 'Make or edit quizzes'),
-    el('button', { class: 'btn quiet', onclick: () => send({ type: 'refresh' }) }, 'Refresh quiz list'), leave];
+    el('button', { class: 'btn quiet', onclick: () => send({ type: 'refresh' }) }, 'Refresh quiz list'), soundToggle(), leave];
   },
 
   ready: () => [meta(), el('div', { class: 'mid' }, el('p', { class: 'muted' }, `Question ${state.q + 1} of ${state.total}`), el('h1', {}, 'Get ready'))],
@@ -116,7 +117,7 @@ const screens = {
       right ? state.me.streak > 1 && el('p', {}, `${state.me.streak} in a row`)
         : el('p', {}, `It was ${LETTERS[state.correct]}: ${state.answers[state.correct]}`),
       el('p', { class: 'muted' }, `You’re ${ordinal(state.me.rank)} of ${state.count}`)),
-    state.isLeader && next(state.q + 1 === state.total ? 'Final scores' : 'Next question'), endGame()];
+    state.isLeader && next(state.q + 1 === state.total ? 'Final scores' : 'Next question'), soundToggle(), endGame()];
   },
 
   final: () => [el('div', { class: 'mid' }, el('div', { class: 'big' }, state.me.face),
