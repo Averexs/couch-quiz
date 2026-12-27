@@ -1,12 +1,18 @@
-FROM node:22-alpine
+# Dependencies are plain JavaScript, so one install works for every CPU type.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
-ENV NODE_ENV=production DATA_DIR=/data
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+RUN npm ci --omit=dev
 COPY server.js game.js packs.js ./
 COPY public ./public
 COPY packs ./packs
-RUN mkdir /data && chown node:node /data
+RUN mkdir /data
+
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production DATA_DIR=/data
+COPY --from=build /app ./
+COPY --from=build --chown=node:node /data /data
 USER node
 VOLUME /data
 EXPOSE 3000

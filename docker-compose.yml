@@ -1,6 +1,6 @@
 services:
   couch-quiz:
-    build: .
+    image: ghcr.io/averexs/couch-quiz:latest
     container_name: couch-quiz
     restart: unless-stopped
     init: true
