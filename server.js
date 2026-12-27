@@ -68,6 +68,7 @@ const server = http.createServer(async (req, res) => {
     let file = decodeURIComponent(url.pathname);
     if (file === '/') file = '/tv.html';
     else if (file === '/edit') file = '/edit.html';
+    else if (file === '/test') file = '/soundtest.html';
     else if (/^\/join(\/[A-Za-z]*)?\/?$/.test(file)) file = '/play.html';
     const full = path.join(PUBLIC, path.normalize(file));
     if (!full.startsWith(PUBLIC + path.sep) || !(await stat(full).catch(() => null))?.isFile()) {

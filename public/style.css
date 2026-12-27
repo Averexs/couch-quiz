@@ -39,7 +39,9 @@ h1, h2 { font-weight: 800; letter-spacing: -.02em; line-height: 1.05; text-wrap:
 .crowd { display: flex; flex-wrap: wrap; align-content: flex-start; margin: 1.6em -.4em 0; flex: 1; min-height: 0; overflow: hidden; }
 .chip { background: var(--felt-lift); border-radius: 3em; padding: .35em 1em .35em .6em; margin: .4em; font-size: 1.5em; font-weight: 650; white-space: nowrap; }
 .chip.off { opacity: .45; }
-.lobby .side > p.sound { font-size: 1.2em; font-weight: 650; color: var(--a); }
+.tv button.sound { align-self: flex-start; font-size: 1.3em; font-weight: 700; padding: .55em 1.1em; margin-top: 1em; border-radius: .6em; background: var(--felt-lift); }
+.tv button.needed { background: var(--a); color: var(--ink); }
+.tv #sound { position: fixed; top: 1vh; left: 50%; transform: translateX(-50%); margin: 0; z-index: 4; }
 .warn { background: var(--a); color: var(--ink); border-radius: .6em; padding: .7em 1em; margin-top: 1em; font-size: 1.2em; font-weight: 600; }
 
 .top { display: flex; justify-content: space-between; font-size: 1.3em; margin-bottom: 1.2em; }

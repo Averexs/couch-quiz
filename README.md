@@ -71,7 +71,7 @@ The proxy must pass WebSocket connections on `/ws`. Set `PUBLIC_URL` to your pub
 
 ## Sound
 
-The TV plays the sounds. Browsers keep a page silent until someone interacts with it, so press OK on the remote (or click the page) once after opening it. The person running the game can turn sound off from their phone.
+The TV plays the sounds. Browsers keep a page silent until someone interacts with it, so select **Turn on sound** once after opening it. If you hear nothing, open `/test` on the TV to find out why. The person running the game can turn sound off from their phone.
 
 ## Good to know
 

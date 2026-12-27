@@ -7,7 +7,12 @@ let state = null;
 let drawn = '';
 let woke = false;
 
-sound.init(() => { if (state?.phase === 'lobby') draw(); });
+const soundPill = document.getElementById('sound');
+function soundChanged() {
+  soundPill.hidden = !state || state.phase === 'lobby' || !sound.blocked();
+  if (state?.phase === 'lobby') draw();
+}
+sound.init(soundChanged);
 
 const net = connect({
   hello: () => ({ type: 'tv', origin: location.origin, ...(store.get('tv') || {}) }),
@@ -18,11 +23,13 @@ const net = connect({
     store.set('tv', { code: m.code, token: m.token });
     sound.update(m);
     draw();
+    soundPill.hidden = m.phase === 'lobby' || !sound.blocked();
   },
 });
 
 // Optional: OK on the remote, or Enter / Space on a keyboard, also moves the game on.
 document.addEventListener('keydown', (e) => {
+  if (e.target instanceof HTMLButtonElement) return; // Let the sound button handle its own press
   const go = e.key === 'Enter' || e.key === ' ';
   if (go) e.preventDefault();
   if (sound.blocked()) {
@@ -35,7 +42,10 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-document.addEventListener('click', () => { if (sound.blocked()) sound.unlock(); });
+// Remotes, touchscreens and mice each report a press differently, so listen for all of them.
+for (const type of ['pointerup', 'touchend', 'click']) {
+  document.addEventListener(type, () => { if (sound.blocked()) sound.unlock(); });
+}
 
 const heading = (text) => el('h1', { class: text.length > 110 ? 'long longer' : text.length > 70 ? 'long' : '' }, text);
 const top = (right) => el('div', { class: 'top muted' }, el('span', {}, `${state.title}: question ${state.q + 1} of ${state.total}`), right);
@@ -86,7 +96,8 @@ const screens = {
         el('p', {}, !n ? 'The first person to join runs the game from their phone.'
           : `${state.leader || 'Nobody'} is running the game.`),
         state.pack && el('p', { class: 'muted' }, `Up next: ${state.pack.title}, ${state.pack.count} question${state.pack.count === 1 ? '' : 's'}`),
-        sound.blocked() && el('p', { class: 'sound' }, '🔇 For sound, press OK on the remote or click anywhere.'),
+        state.sound && el('button', { class: `sound ${sound.blocked() ? 'needed' : ''}`, onclick: () => { if (sound.blocked()) sound.unlock(); else sound.chime(); } },
+          sound.blocked() ? '🔇 Turn on sound' : '🔊 Sound is on. Test it'),
         local && el('div', { class: 'warn' }, 'Phones can’t reach “localhost”. Open this page using your server’s network address instead, like http://192.168.1.50:3000'),
         el('div', { class: 'crowd' }, state.players.map((p) => el('div', { class: `chip ${p.online ? '' : 'off'}` }, `${p.face} ${p.name}`)))));
   },

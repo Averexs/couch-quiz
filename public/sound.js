@@ -6,27 +6,65 @@ let ctx = null;
 let master = null;
 let bus = null; // Everything belonging to the current screen, so it can be cut off cleanly.
 let loop = null;
+let noise = null;
 let enabled = true;
 let current = null; // { state, deadline } of the screen being shown
 let onchange = () => {};
 
+const VOLUME = 1.7;
+let lastTry = 0;
+let greeted = false;
+
+function build() {
+  const old = ctx;
+  try { ctx = new Ctx(); } catch { return; }
+  old?.close().catch(() => {});
+  bus = null;
+  noise = null;
+  const limit = ctx.createDynamicsCompressor(); // Stops overlapping sounds from distorting
+  limit.threshold.value = -14;
+  master = ctx.createGain();
+  master.gain.value = enabled ? VOLUME : 0;
+  master.connect(limit);
+  const trim = ctx.createGain(); // Keeps the loudest moment, the fanfare, below clipping
+  trim.gain.value = 0.8;
+  limit.connect(trim);
+  trim.connect(ctx.destination);
+  const mine = ctx;
+  ctx.onstatechange = () => {
+    if (mine !== ctx) return;
+    onchange();
+    if (!running()) return;
+    begin();
+    if (!greeted) { greeted = true; if (!current || current.state.phase === 'lobby') chime(); }
+  };
+}
+
 export function init(changed) {
   onchange = changed;
-  if (!Ctx) return;
-  try { ctx = new Ctx(); } catch { return; }
-  const limit = ctx.createDynamicsCompressor(); // Stops overlapping sounds from distorting
-  master = ctx.createGain();
-  master.gain.value = 0.5;
-  master.connect(limit);
-  limit.connect(ctx.destination);
-  ctx.onstatechange = () => { onchange(); if (running()) begin(); };
+  if (Ctx) build();
 }
 
 const running = () => ctx?.state === 'running';
 
 // Browsers keep a page silent until someone clicks or presses a key on it.
 export const blocked = () => !!ctx && enabled && !running();
-export function unlock() { ctx?.resume().catch(() => {}); }
+export const status = () => (!Ctx ? 'not supported' : ctx ? ctx.state : 'failed to start');
+
+// Call from inside a click or key press. If resuming didn't work last time, start afresh.
+export function unlock() {
+  if (!Ctx || running()) return;
+  const now = performance.now();
+  if (lastTry && now - lastTry > 600) build();
+  lastTry = now;
+  ctx?.resume().catch(() => {});
+}
+
+export function chime() {
+  if (!running()) return;
+  const now = ctx.currentTime + 0.03;
+  [67, 72, 76, 84].forEach((m, i) => note(m, now + i * 0.12, { len: i === 3 ? 0.9 : 0.3, vol: 0.4, out: master }));
+}
 
 const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 
@@ -45,7 +83,6 @@ function note(midi, at, { len = 0.2, vol = 0.3, type = 'triangle', out = bus, sl
   osc.stop(at + len + 0.03);
 }
 
-let noise = null;
 function hit(at, { len = 0.05, vol = 0.2, freq = 6000, out = bus } = {}) {
   if (!noise) {
     noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate);
@@ -93,7 +130,7 @@ function think(deadline) {
       const bar = BARS[Math.floor(i / 8) % 4];
       const s = i % 8;
       if (s === 0 || s === 3) note(bar[0], at, { len: 0.4, vol: 0.3 });
-      if (PLUCK[s]) note(bar[PLUCK[s]] + 12, at, { len: 0.22, vol: 0.1 });
+      if (PLUCK[s]) note(bar[PLUCK[s]] + 12, at, { len: 0.22, vol: 0.16 });
       if (s % 2) hit(at, { len: 0.04, vol: 0.06 });
     }
     // One tick a second for the last five, rising as time runs out.
@@ -144,7 +181,7 @@ export function update(state) {
   const before = current?.state;
   if (enabled !== state.sound) {
     enabled = state.sound;
-    master.gain.setTargetAtTime(enabled ? 0.5 : 0, ctx.currentTime, 0.03);
+    master.gain.setTargetAtTime(enabled ? VOLUME : 0, ctx.currentTime, 0.03);
     onchange();
   }
   const newScreen = !before || before.phase !== state.phase || before.q !== state.q || before.code !== state.code;
