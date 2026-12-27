@@ -1,0 +1,115 @@
+{
+  "title": "General knowledge",
+  "questions": [
+    {
+      "text": "Which planet has the shortest day?",
+      "answers": [
+        "Mercury",
+        "Earth",
+        "Jupiter",
+        "Mars"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "How many hearts does an octopus have?",
+      "answers": [
+        "Three",
+        "One",
+        "Two",
+        "Eight"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "What is the capital of Australia?",
+      "answers": [
+        "Sydney",
+        "Melbourne",
+        "Perth",
+        "Canberra"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "Which element has the chemical symbol Fe?",
+      "answers": [
+        "Fluorine",
+        "Lead",
+        "Iron",
+        "Francium"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "Who painted the ceiling of the Sistine Chapel?",
+      "answers": [
+        "Raphael",
+        "Leonardo da Vinci",
+        "Michelangelo",
+        "Botticelli"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "How many strings does a standard violin have?",
+      "answers": [
+        "Four",
+        "Five",
+        "Six",
+        "Seven"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "What is the smallest country in the world by area?",
+      "answers": [
+        "Vatican City",
+        "Monaco",
+        "San Marino",
+        "Liechtenstein"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "In what year did the Titanic sink?",
+      "answers": [
+        "1905",
+        "1918",
+        "1923",
+        "1912"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "Which language has the most native speakers?",
+      "answers": [
+        "Mandarin Chinese",
+        "English",
+        "Spanish",
+        "Hindi"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "What is the hardest natural mineral?",
+      "answers": [
+        "Quartz",
+        "Topaz",
+        "Corundum",
+        "Diamond"
+      ],
+      "correct": 3,
+      "seconds": 20
+    }
+  ]
+}

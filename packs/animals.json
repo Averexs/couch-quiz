@@ -1,0 +1,93 @@
+{
+  "title": "Animals",
+  "questions": [
+    {
+      "text": "What is the fastest land animal?",
+      "answers": [
+        "Cheetah",
+        "Lion",
+        "Pronghorn",
+        "Greyhound"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "What is a group of crows called?",
+      "answers": [
+        "A parliament",
+        "A gaggle",
+        "A pride",
+        "A murder"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "Which mammal is capable of true powered flight?",
+      "answers": [
+        "Flying squirrel",
+        "Bat",
+        "Colugo",
+        "Sugar glider"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "What is a baby kangaroo called?",
+      "answers": [
+        "Joey",
+        "Kit",
+        "Cub",
+        "Pup"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "Which bird lays the largest egg?",
+      "answers": [
+        "Ostrich",
+        "Emu",
+        "Albatross",
+        "Condor"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "How many legs does a spider have?",
+      "answers": [
+        "Eight",
+        "Six",
+        "Ten",
+        "Twelve"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "What is the largest animal alive today?",
+      "answers": [
+        "African elephant",
+        "Blue whale",
+        "Whale shark",
+        "Giant squid"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "Which animal sleeps standing on ice and carries its egg on its feet?",
+      "answers": [
+        "Polar bear",
+        "Emperor penguin",
+        "Walrus",
+        "Arctic tern"
+      ],
+      "correct": 1,
+      "seconds": 20
+    }
+  ]
+}

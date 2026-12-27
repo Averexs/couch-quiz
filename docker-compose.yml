@@ -1,0 +1,18 @@
+services:
+  couch-quiz:
+    build: .
+    container_name: couch-quiz
+    restart: unless-stopped
+    init: true
+    ports:
+      - "3000:3000"
+    volumes:
+      - quiz-data:/data
+    environment:
+      # Address phones should use. Leave empty to use whatever address the TV opened.
+      PUBLIC_URL: ""
+      # Set this to stop guests from opening the quiz editor.
+      ADMIN_PASSWORD: ""
+
+volumes:
+  quiz-data:
