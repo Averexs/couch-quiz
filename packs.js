@@ -1,5 +1,5 @@
 // Quizzes are plain JSON files in DATA_DIR, so they are easy to back up or hand-edit.
-import { mkdir, readdir, readFile, writeFile, rename, rm, copyFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile, rename, rm, copyFile, chown, access, constants } from 'node:fs/promises';
 import { timingSafeEqual, createHash, randomBytes } from 'node:crypto';
 import path from 'node:path';
 
@@ -14,6 +14,33 @@ export async function init(starterDir) {
   } catch { /* first run */ }
   await mkdir(DIR + '/packs', { recursive: true });
   for (const f of await readdir(starterDir)) await copyFile(path.join(starterDir, f), path.join(DIR, 'packs', f));
+}
+
+// The container starts as root only so it can take over a /data folder that Docker or the host
+// created as root. After that it switches to an ordinary user for good.
+export async function prepare(starterDir) {
+  const uid = Number(process.env.PUID);
+  const gid = Number(process.env.PGID ?? process.env.PUID);
+  const packsDir = path.join(DIR, 'packs');
+  if (process.getuid?.() === 0 && uid > 0 && gid > 0) {
+    try {
+      await init(starterDir);
+      for (const f of await readdir(packsDir)) await chown(path.join(packsDir, f), uid, gid);
+      await chown(packsDir, uid, gid);
+      await chown(DIR, uid, gid);
+    } catch { /* Some network shares refuse root. The checks below decide whether it matters. */ }
+    process.setgroups([gid]);
+    process.setgid(gid);
+    process.setuid(uid);
+  }
+  try {
+    await init(starterDir);
+    await access(packsDir, constants.R_OK | constants.W_OK | constants.X_OK);
+  } catch (e) {
+    const who = `${process.getuid?.()}:${process.getgid?.()}`;
+    console.error(`Can't write to ${DIR} as user ${who} (${e.code ?? e.message}).\nOn the server, run: sudo chown -R ${who} <the folder mounted at ${DIR}>`);
+    process.exit(1);
+  }
 }
 
 const hash = (s) => createHash('sha256').update(String(s)).digest();

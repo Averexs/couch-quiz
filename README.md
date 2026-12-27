@@ -51,6 +51,7 @@ Set these under `environment` in `docker-compose.yml`.
 | --- | --- | --- |
 | `PUBLIC_URL` | empty | Address used in the QR code, such as `https://quiz.example.com` |
 | `ADMIN_PASSWORD` | empty | Password for the quiz editor. Use letters, numbers, `-` and `_` |
+| `PUID`, `PGID` | 1000 | User and group the app runs as, and that own the quiz files |
 | `MAX_PLAYERS` | 40 | Players per game |
 | `MAX_ROOMS` | 50 | Games running at once |
 

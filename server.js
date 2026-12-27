@@ -17,7 +17,7 @@ const TYPES = {
   '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8',
 };
 
-await packs.init(path.join(ROOT, 'packs'));
+await packs.prepare(path.join(ROOT, 'packs'));
 
 function json(res, status, body) {
   res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' });
