@@ -75,6 +75,7 @@ The TV plays the sounds. Browsers keep a page silent until someone interacts wit
 
 ## Good to know
 
+- Players can choose an icon while waiting for the game to start. Their phone remembers it for next time.
 - Games live in memory, so restarting the container ends any game in progress. Quizzes are kept.
 - If a phone locks or loses signal, reopening the page puts the player back with their score.
 - If the person running the game leaves, the next player takes over.

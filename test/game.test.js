@@ -63,6 +63,12 @@ test('full game', async (t) => {
   assert.ok(ann.last.isLeader && !bob.last.isLeader);
 
   bob.send({ type: 'next', phase: 'lobby' }); // not the leader: ignored
+  bob.send({ type: 'face', face: ann.last.me.face }); // taken: ignored
+  bob.send({ type: 'face', face: '<b>' }); // not on the list: ignored
+  const free = bob.last.faces.find((f) => f !== ann.last.me.face && f !== bob.last.me.face);
+  bob.send({ type: 'face', face: free });
+  await until(() => bob.last.me.face === free && ann.last.taken[0] === free, 'icon');
+  assert.ok(bob.log.every((s) => s.me.face !== ann.last.me.face && s.me.face !== '<b>'));
   assert.equal(tv.last.sound, true);
   bob.send({ type: 'sound', on: false }); // not the leader: ignored
   ann.send({ type: 'pick', id: made.id });

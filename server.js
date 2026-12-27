@@ -136,7 +136,7 @@ wss.on('connection', (ws) => {
         } else if (msg.type === 'join') {
           const r = rooms.get(String(msg.code ?? '').toUpperCase());
           if (!r) return fail(ws, 'no-room', 'No game with that code. Check the TV and try again.');
-          const result = r.join(ws, msg.name, msg.token);
+          const result = r.join(ws, msg.name, msg.token, msg.face);
           if (result.error) return fail(ws, result.code, result.error);
           room = r; role = result.player;
         }

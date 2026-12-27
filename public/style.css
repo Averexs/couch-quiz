@@ -116,6 +116,13 @@ label .field { margin-top: .35rem; }
 .people li { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--felt-lift); font-size: 1.1rem; min-height: 3rem; }
 .people button { background: none; text-decoration: underline; min-height: 2.75rem; padding: 0 .3rem; color: var(--cream-dim); }
 
+/* 3rem keeps every icon an easy tap */
+.faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: .4rem; }
+.faces button { background: var(--felt-lift); border-radius: .7rem; height: 3rem; font-size: 1.7rem; line-height: 1; padding: 0; }
+.faces .mine { outline: 3px solid var(--a); }
+.faces button:disabled { opacity: .22; cursor: default; }
+.phone .pick { font-weight: 700; margin: 1.4rem 0 .6rem; }
+
 /* ---------- Editor ---------- */
 .edit { height: auto; }
 .edit #app { max-width: 46rem; margin: 0 auto; padding: 2rem 1.1rem 6rem; }

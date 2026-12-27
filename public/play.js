@@ -6,6 +6,7 @@ const urlCode = (location.pathname.split('/')[2] || '').toUpperCase();
 let net = null;
 let state = null;
 let drawn = '';
+let picking = false; // Whether the leader has the icon list open
 
 const saved = store.get('player');
 if (saved && (!urlCode || saved.code === urlCode)) join(saved.code, saved.name, saved.token);
@@ -38,7 +39,7 @@ function form(code, error, name) {
 function join(code, name, token) {
   let tok = token;
   const mine = connect({
-    hello: () => ({ type: 'join', code, name, token: tok }),
+    hello: () => ({ type: 'join', code, name, token: tok, face: store.get('face') }),
     onstatus: (ok) => { offline.hidden = ok; },
     onmessage(m) {
       if (m.type === 'error') {
@@ -63,6 +64,12 @@ function join(code, name, token) {
 const send = (m) => net.send(m);
 const next = (label, disabled) => el('button', { class: 'btn', disabled, onclick: () => send({ type: 'next', phase: state.phase, q: state.q }) }, label);
 const meta = () => el('div', { class: 'meta' }, el('span', {}, `${state.me.face} ${state.me.name}`), el('span', {}, state.me.score.toLocaleString()));
+const faces = () => el('div', { class: 'faces', role: 'group', 'aria-label': 'Choose your icon' }, state.faces.map((f) => el('button', {
+  class: f === state.me.face ? 'mine' : '',
+  disabled: state.taken.includes(f),
+  'aria-pressed': String(f === state.me.face),
+  onclick: () => { store.set('face', f); picking = false; if (f === state.me.face) draw(); else send({ type: 'face', face: f }); },
+}, f)));
 const endGame = () => state.isLeader && el('button', { class: 'btn quiet', onclick: () => { if (confirm('End the game now and show the final scores?')) send({ type: 'end' }); } }, 'End game');
 const soundToggle = () => state.isLeader && el('button', { class: 'btn quiet', onclick: () => send({ type: 'sound', on: !state.sound }) }, state.sound ? 'Turn TV sound off' : 'Turn TV sound on');
 const ordinal = (n) => { const t = n % 100; return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); };
@@ -71,6 +78,8 @@ function draw() {
   // Redraw an open question only when it changed for this player, so taps never land on a moving button.
   const key = `${state.phase}/${state.q}/${state.me.choice}/${state.isLeader}`;
   if (state.phase === 'answer' && drawn === key) return;
+  // Redrawing would close the quiz list while the leader is choosing from it.
+  if (state.phase === 'lobby' && drawn === key && document.activeElement?.tagName === 'SELECT') return;
   drawn = key;
   show(app, screens[state.phase]());
 }
@@ -80,12 +89,15 @@ const screens = {
     const leave = el('button', { class: 'btn quiet', onclick: () => send({ type: 'leave' }) }, 'Leave game');
     if (!state.isLeader) {
       return [el('div', { class: 'mid' }, el('div', { class: 'big' }, state.me.face), el('h1', {}, `You’re in, ${state.me.name}`),
-        el('p', { class: 'muted' }, `Waiting for ${state.leader} to start.`)), leave];
+        el('p', { class: 'muted' }, `Waiting for ${state.leader} to start.`)),
+        el('p', { class: 'pick' }, 'Choose your icon'), faces(), leave];
     }
-    const pick = el('select', { class: 'field', onchange: (e) => send({ type: 'pick', id: e.target.value }) },
+    const pick = el('select', { class: 'field', onchange: (e) => { const { value } = e.target; e.target.blur(); send({ type: 'pick', id: value }); }, onblur: () => setTimeout(() => { if (state?.phase === 'lobby') draw(); }, 300) },
       state.packs.map((p) => el('option', { value: p.id, selected: p.id === state.pack?.id }, `${p.title} (${p.count})`)));
     return [el('div', { class: 'stack' },
       el('h1', {}, `${state.me.face} You’re running the game`),
+      el('button', { class: 'btn quiet', 'aria-expanded': String(picking), onclick: () => { picking = !picking; draw(); } }, picking ? 'Close icons' : 'Change your icon'),
+      picking && faces(),
       state.packs.length ? el('label', {}, 'Quiz', pick) : el('p', {}, 'There are no quizzes yet. Make one below.'),
       next('Start', !state.packs.length),
       el('p', { class: 'muted' }, state.others.length ? `${state.others.length + 1} players so far` : 'Others can still join. Start when everyone is in.'),

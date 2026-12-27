@@ -8,7 +8,8 @@ const MAX_PLAYERS = Number(process.env.MAX_PLAYERS ?? 40);
 const READY_MS = Number(process.env.READY_MS ?? 3500);
 const IDLE_MS = 10 * 60_000;
 const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ'; // No vowels, so codes never spell anything.
-const FACES = ['🦊', '🐸', '🐙', '🦉', '🐝', '🦄', '🐢', '🦁', '🐧', '🐼', '🦖', '🐳', '🐯', '🐨', '🦩', '🐷', '🦔', '🐵', '🦜', '🐹'];
+const FACES = ['🦊', '🐸', '🐙', '🦉', '🐝', '🦄', '🐢', '🦁', '🐧', '🐼', '🦖', '🐳', '🐯', '🐨', '🦩', '🐷', '🦔', '🐵', '🦜', '🐹',
+  '🐲', '🦈', '🦋', '🐌', '🦀', '🤖', '👽', '👻', '🤠', '🧙', '🧛', '🍕', '🌮', '🍩', '🥑', '🍉', '🌵', '🚀', '⚡', '🎸'];
 
 export const rooms = new Map();
 const token = () => randomBytes(16).toString('hex');
@@ -55,7 +56,7 @@ export class Room {
 
   attachTv(ws) { this.tvs.add(ws); this.push(); }
 
-  join(ws, rawName, tok) {
+  join(ws, rawName, tok, face) {
     let p = tok && this.players.find((x) => x.token === tok);
     if (p) {
       const old = p.ws;
@@ -71,7 +72,7 @@ export class Room {
       const used = new Set(this.players.map((x) => x.face));
       const free = FACES.filter((f) => !used.has(f));
       const pool = free.length ? free : FACES;
-      p = { id: randomBytes(4).toString('hex'), token: token(), ws, name, face: pool[randomInt(pool.length)], score: 0, streak: 0, answer: null, gained: 0 };
+      p = { id: randomBytes(4).toString('hex'), token: token(), ws, name, face: free.includes(face) ? face : pool[randomInt(pool.length)], score: 0, streak: 0, answer: null, gained: 0 };
       this.players.push(p);
     }
     this.push();
@@ -104,6 +105,12 @@ export class Room {
       return;
     }
     if (msg.type === 'leave' && role !== 'tv') return this.kick(role);
+
+    if (msg.type === 'face' && role !== 'tv') {
+      if (this.phase !== 'lobby' || !FACES.includes(msg.face) || this.players.some((x) => x.face === msg.face)) return;
+      role.face = msg.face;
+      return this.push();
+    }
 
     if (role !== 'tv' && role !== this.leader) return;
     if (msg.type === 'refresh' && this.phase === 'lobby') {
@@ -243,6 +250,10 @@ export class Room {
       if (!p.ws) continue;
       const me = ranking.find((r) => r.id === p.id);
       const extra = { role: 'player', token: p.token, me: { ...me, streak: p.streak, choice: p.answer?.choice ?? null }, count: this.players.length, isLeader: p === leader, leader: leader?.name };
+      if (this.phase === 'lobby') {
+        extra.faces = FACES;
+        extra.taken = this.players.filter((x) => x !== p).map((x) => x.face);
+      }
       if (p === leader && this.phase === 'lobby') {
         extra.packs = this.packList;
         extra.others = this.players.filter((x) => x !== p).map((x) => ({ id: x.id, name: x.name, face: x.face }));
