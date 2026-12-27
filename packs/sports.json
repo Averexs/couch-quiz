@@ -1,0 +1,115 @@
+{
+  "title": "Sports",
+  "questions": [
+    {
+      "text": "How many players does a soccer team have on the field at kickoff?",
+      "answers": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "How many rings are in the Olympic symbol?",
+      "answers": [
+        "Four",
+        "Five",
+        "Six",
+        "Seven"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "In tennis, what word is used for a score of zero?",
+      "answers": [
+        "Nil",
+        "Love",
+        "Duck",
+        "Deuce"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "What is a perfect score in ten-pin bowling?",
+      "answers": [
+        "200",
+        "250",
+        "400",
+        "300"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "About how many miles is a marathon?",
+      "answers": [
+        "20.5",
+        "24.8",
+        "26.2",
+        "30.1"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "In golf, what is one stroke under par called?",
+      "answers": [
+        "Birdie",
+        "Eagle",
+        "Bogey",
+        "Albatross"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "How many points is a touchdown worth, before any extra point?",
+      "answers": [
+        "6",
+        "3",
+        "5",
+        "7"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "Which city hosted the 2016 Summer Olympics?",
+      "answers": [
+        "London",
+        "Rio de Janeiro",
+        "Tokyo",
+        "Beijing"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "How many players does a basketball team have on the court?",
+      "answers": [
+        "Four",
+        "Six",
+        "Five",
+        "Seven"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "What do players hit in ice hockey?",
+      "answers": [
+        "Ball",
+        "Shuttlecock",
+        "Disc",
+        "Puck"
+      ],
+      "correct": 3,
+      "seconds": 20
+    }
+  ]
+}

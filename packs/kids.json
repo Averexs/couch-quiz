@@ -1,0 +1,115 @@
+{
+  "title": "Easy ones for kids",
+  "questions": [
+    {
+      "text": "What color do you get when you mix blue and yellow paint?",
+      "answers": [
+        "Green",
+        "Purple",
+        "Orange",
+        "Brown"
+      ],
+      "correct": 0,
+      "seconds": 30
+    },
+    {
+      "text": "How many legs does an insect have?",
+      "answers": [
+        "Four",
+        "Six",
+        "Eight",
+        "Ten"
+      ],
+      "correct": 1,
+      "seconds": 30
+    },
+    {
+      "text": "What do bees make?",
+      "answers": [
+        "Milk",
+        "Jam",
+        "Honey",
+        "Syrup"
+      ],
+      "correct": 2,
+      "seconds": 30
+    },
+    {
+      "text": "How many sides does a triangle have?",
+      "answers": [
+        "Four",
+        "Five",
+        "Six",
+        "Three"
+      ],
+      "correct": 3,
+      "seconds": 30
+    },
+    {
+      "text": "Which season comes after winter?",
+      "answers": [
+        "Spring",
+        "Summer",
+        "Fall",
+        "Winter again"
+      ],
+      "correct": 0,
+      "seconds": 30
+    },
+    {
+      "text": "Which animal has black and white stripes?",
+      "answers": [
+        "Giraffe",
+        "Lion",
+        "Zebra",
+        "Elephant"
+      ],
+      "correct": 2,
+      "seconds": 30
+    },
+    {
+      "text": "What is frozen water called?",
+      "answers": [
+        "Steam",
+        "Fog",
+        "Dew",
+        "Ice"
+      ],
+      "correct": 3,
+      "seconds": 30
+    },
+    {
+      "text": "What does a caterpillar turn into?",
+      "answers": [
+        "A butterfly or moth",
+        "A spider",
+        "A bird",
+        "A worm"
+      ],
+      "correct": 0,
+      "seconds": 30
+    },
+    {
+      "text": "How many days are in a week?",
+      "answers": [
+        "Five",
+        "Seven",
+        "Six",
+        "Eight"
+      ],
+      "correct": 1,
+      "seconds": 30
+    },
+    {
+      "text": "Which animal is known for its very long neck?",
+      "answers": [
+        "Hippo",
+        "Bear",
+        "Giraffe",
+        "Rabbit"
+      ],
+      "correct": 2,
+      "seconds": 30
+    }
+  ]
+}

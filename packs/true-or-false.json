@@ -1,0 +1,95 @@
+{
+  "title": "True or false",
+  "questions": [
+    {
+      "text": "Venus is hotter than Mercury.",
+      "answers": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "seconds": 15
+    },
+    {
+      "text": "Goldfish have a three-second memory.",
+      "answers": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "seconds": 15
+    },
+    {
+      "text": "Botanically, a tomato is a fruit.",
+      "answers": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "seconds": 15
+    },
+    {
+      "text": "You can see the Great Wall of China from the Moon with the naked eye.",
+      "answers": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "seconds": 15
+    },
+    {
+      "text": "Lightning never strikes the same place twice.",
+      "answers": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "seconds": 15
+    },
+    {
+      "text": "Octopuses have blue blood.",
+      "answers": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "seconds": 15
+    },
+    {
+      "text": "The color red makes bulls angry.",
+      "answers": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "seconds": 15
+    },
+    {
+      "text": "Sound travels faster through water than through air.",
+      "answers": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "seconds": 15
+    },
+    {
+      "text": "Humans use only 10% of their brains.",
+      "answers": [
+        "True",
+        "False"
+      ],
+      "correct": 1,
+      "seconds": 15
+    },
+    {
+      "text": "The unicorn is Scotland’s national animal.",
+      "answers": [
+        "True",
+        "False"
+      ],
+      "correct": 0,
+      "seconds": 15
+    }
+  ]
+}

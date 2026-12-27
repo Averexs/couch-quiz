@@ -1,0 +1,115 @@
+{
+  "title": "Music",
+  "questions": [
+    {
+      "text": "How many keys does a standard full-size piano have?",
+      "answers": [
+        "76",
+        "88",
+        "92",
+        "100"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "Which band recorded Bohemian Rhapsody?",
+      "answers": [
+        "Led Zeppelin",
+        "Pink Floyd",
+        "Queen",
+        "The Who"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "Which instrument family does the saxophone belong to?",
+      "answers": [
+        "Woodwind",
+        "Brass",
+        "Percussion",
+        "Strings"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "Which city did the Beatles come from?",
+      "answers": [
+        "London",
+        "Manchester",
+        "Birmingham",
+        "Liverpool"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "In written music, what does “forte” mean?",
+      "answers": [
+        "Soft",
+        "Fast",
+        "Slow",
+        "Loud"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "Which composer kept writing music after losing his hearing?",
+      "answers": [
+        "Beethoven",
+        "Mozart",
+        "Bach",
+        "Chopin"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "Who is known as the King of Pop?",
+      "answers": [
+        "Michael Jackson",
+        "Prince",
+        "Elvis Presley",
+        "Stevie Wonder"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "How many lines are on a standard musical staff?",
+      "answers": [
+        "Four",
+        "Five",
+        "Six",
+        "Seven"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "Whose album 21 includes Rolling in the Deep?",
+      "answers": [
+        "Beyoncé",
+        "Amy Winehouse",
+        "Adele",
+        "Duffy"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "Which country is ABBA from?",
+      "answers": [
+        "Norway",
+        "Sweden",
+        "Denmark",
+        "Finland"
+      ],
+      "correct": 1,
+      "seconds": 20
+    }
+  ]
+}

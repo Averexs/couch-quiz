@@ -43,6 +43,8 @@ Use the server's network address, not `localhost`, because the QR code points ph
 
 Open `http://YOUR-SERVER-IP:3000/edit`. Quizzes are saved as JSON files in the `quiz-data` volume.
 
+Twelve starter quizzes are included. Updates can add new ones, and never overwrite your edits or bring back quizzes you deleted.
+
 ## Settings
 
 Set these under `environment` in `docker-compose.yml`.

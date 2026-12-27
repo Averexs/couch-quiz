@@ -1,0 +1,115 @@
+{
+  "title": "Science and space",
+  "questions": [
+    {
+      "text": "Which planet is known as the Red Planet?",
+      "answers": [
+        "Venus",
+        "Jupiter",
+        "Mercury",
+        "Mars"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "Which star is closest to Earth?",
+      "answers": [
+        "Proxima Centauri",
+        "Sirius",
+        "The Sun",
+        "Polaris"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "Which gas makes up most of Earth’s atmosphere?",
+      "answers": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Argon",
+        "Nitrogen"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "How many bones does a typical adult human have?",
+      "answers": [
+        "186",
+        "226",
+        "206",
+        "256"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "What is at the center of an atom?",
+      "answers": [
+        "An electron",
+        "The nucleus",
+        "A molecule",
+        "A photon"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "Which gas do plants take in for photosynthesis?",
+      "answers": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "What is the largest planet in our solar system?",
+      "answers": [
+        "Jupiter",
+        "Saturn",
+        "Neptune",
+        "Uranus"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "What is the largest organ of the human body?",
+      "answers": [
+        "Liver",
+        "Lungs",
+        "Skin",
+        "Brain"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "What does a seismograph measure?",
+      "answers": [
+        "Earthquakes",
+        "Wind speed",
+        "Air pressure",
+        "Rainfall"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "What is the chemical symbol for gold?",
+      "answers": [
+        "Ag",
+        "Au",
+        "Go",
+        "Gd"
+      ],
+      "correct": 1,
+      "seconds": 20
+    }
+  ]
+}

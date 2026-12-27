@@ -1,0 +1,115 @@
+{
+  "title": "Movies",
+  "questions": [
+    {
+      "text": "Which 1997 film won 11 Academy Awards?",
+      "answers": [
+        "Good Will Hunting",
+        "L.A. Confidential",
+        "As Good as It Gets",
+        "Titanic"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "Who directed Jurassic Park?",
+      "answers": [
+        "George Lucas",
+        "Steven Spielberg",
+        "James Cameron",
+        "Robert Zemeckis"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "What kind of fish is Nemo?",
+      "answers": [
+        "Goldfish",
+        "Angelfish",
+        "Pufferfish",
+        "Clownfish"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "In the 1939 film The Wizard of Oz, what color are Dorothy’s magic slippers?",
+      "answers": [
+        "Silver",
+        "Emerald green",
+        "Ruby red",
+        "Gold"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "What was the first feature-length film made entirely with computer animation?",
+      "answers": [
+        "Shrek",
+        "A Bug’s Life",
+        "Toy Story",
+        "Antz"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "In The Matrix, which color pill does Neo take?",
+      "answers": [
+        "Red",
+        "Blue",
+        "Green",
+        "White"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "What is the hotel in The Shining called?",
+      "answers": [
+        "The Overlook",
+        "The Bates Motel",
+        "The Grand Budapest",
+        "The Continental"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "In which country was The Lord of the Rings trilogy filmed?",
+      "answers": [
+        "Ireland",
+        "New Zealand",
+        "Iceland",
+        "Canada"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "What is the name of the snowman in Frozen?",
+      "answers": [
+        "Olaf",
+        "Sven",
+        "Kristoff",
+        "Hans"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "What kind of car is the time machine in Back to the Future?",
+      "answers": [
+        "Corvette",
+        "Mustang",
+        "DeLorean",
+        "Ferrari"
+      ],
+      "correct": 2,
+      "seconds": 20
+    }
+  ]
+}

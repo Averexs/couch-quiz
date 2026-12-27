@@ -1,0 +1,115 @@
+{
+  "title": "Video games",
+  "questions": [
+    {
+      "text": "What is the name of Mario’s brother?",
+      "answers": [
+        "Wario",
+        "Luigi",
+        "Toad",
+        "Yoshi"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "In which game do you stack falling blocks to clear lines?",
+      "answers": [
+        "Tetris",
+        "Pong",
+        "Asteroids",
+        "Frogger"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "Who is the hero you play in most Legend of Zelda games?",
+      "answers": [
+        "Link",
+        "Zelda",
+        "Ganon",
+        "Epona"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "Which Minecraft creature sneaks up and explodes?",
+      "answers": [
+        "Zombie",
+        "Enderman",
+        "Skeleton",
+        "Creeper"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "Which company makes the PlayStation?",
+      "answers": [
+        "Nintendo",
+        "Microsoft",
+        "Sega",
+        "Sony"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "What type of Pokémon is Pikachu?",
+      "answers": [
+        "Fire",
+        "Water",
+        "Electric",
+        "Grass"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "What kind of animal is Sonic?",
+      "answers": [
+        "Fox",
+        "Echidna",
+        "Hedgehog",
+        "Porcupine"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "Master Chief is the hero of which series?",
+      "answers": [
+        "Gears of War",
+        "Destiny",
+        "Halo",
+        "Doom"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "Who runs the shop in Animal Crossing and lends you money for a house?",
+      "answers": [
+        "K.K. Slider",
+        "Isabelle",
+        "Blathers",
+        "Tom Nook"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "Which of these is one of the ghosts in Pac-Man?",
+      "answers": [
+        "Bowser",
+        "Blinky",
+        "Kirby",
+        "Boo"
+      ],
+      "correct": 1,
+      "seconds": 20
+    }
+  ]
+}

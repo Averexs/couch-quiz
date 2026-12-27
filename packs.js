@@ -7,13 +7,25 @@ const DIR = path.resolve(process.env.DATA_DIR ?? './data');
 const PASSWORD = process.env.ADMIN_PASSWORD ?? '';
 const ID = /^[a-z0-9-]{1,60}$/;
 
+// Adds each starter quiz once. SEEN remembers which ones were already offered, so an update can
+// bring new quizzes without overwriting edits or bringing back quizzes someone deleted.
+const SEEN = path.join(DIR, 'starters.json');
+const FIRST_RELEASE = ['animals.json', 'food-and-drink.json', 'general-knowledge.json'];
+
 export async function init(starterDir) {
-  try {
-    await readdir(DIR + '/packs');
-    return; // Already set up: never bring back starter quizzes someone deleted.
-  } catch { /* first run */ }
-  await mkdir(DIR + '/packs', { recursive: true });
-  for (const f of await readdir(starterDir)) await copyFile(path.join(starterDir, f), path.join(DIR, 'packs', f));
+  const packsDir = path.join(DIR, 'packs');
+  const isNew = !(await readdir(packsDir).catch(() => null));
+  await mkdir(packsDir, { recursive: true });
+  let seen;
+  try { seen = JSON.parse(await readFile(SEEN, 'utf8')); } catch { /* new, or from before this file existed */ }
+  if (!Array.isArray(seen)) seen = isNew ? [] : FIRST_RELEASE;
+  const fresh = (await readdir(starterDir)).filter((f) => f.endsWith('.json') && !seen.includes(f));
+  if (!fresh.length) return;
+  for (const f of fresh) {
+    await copyFile(path.join(starterDir, f), path.join(packsDir, f), constants.COPYFILE_EXCL)
+      .catch((e) => { if (e.code !== 'EEXIST') throw e; });
+  }
+  await writeFile(SEEN, JSON.stringify([...seen, ...fresh], null, 2));
 }
 
 // The container starts as root only so it can take over a /data folder that Docker or the host
@@ -27,6 +39,7 @@ export async function prepare(starterDir) {
       await init(starterDir);
       for (const f of await readdir(packsDir)) await chown(path.join(packsDir, f), uid, gid);
       await chown(packsDir, uid, gid);
+      await chown(SEEN, uid, gid).catch(() => {});
       await chown(DIR, uid, gid);
     } catch { /* Some network shares refuse root. The checks below decide whether it matters. */ }
     process.setgroups([gid]);

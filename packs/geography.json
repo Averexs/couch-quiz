@@ -1,0 +1,115 @@
+{
+  "title": "Geography",
+  "questions": [
+    {
+      "text": "What is the capital of Canada?",
+      "answers": [
+        "Ottawa",
+        "Toronto",
+        "Montreal",
+        "Vancouver"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "What is the largest ocean?",
+      "answers": [
+        "Atlantic",
+        "Indian",
+        "Pacific",
+        "Arctic"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "What is the largest country by area?",
+      "answers": [
+        "Canada",
+        "China",
+        "United States",
+        "Russia"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "What is the smallest continent?",
+      "answers": [
+        "Europe",
+        "Australia",
+        "Antarctica",
+        "South America"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "In which country is Machu Picchu?",
+      "answers": [
+        "Bolivia",
+        "Mexico",
+        "Chile",
+        "Peru"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "Which European country is famously shaped like a boot?",
+      "answers": [
+        "Greece",
+        "Italy",
+        "Portugal",
+        "Croatia"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "Which river flows through Paris?",
+      "answers": [
+        "Loire",
+        "Seine",
+        "Rhine",
+        "Danube"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "Which US state is made up entirely of islands?",
+      "answers": [
+        "Alaska",
+        "Florida",
+        "Hawaii",
+        "Rhode Island"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "Mount Kilimanjaro is in which country?",
+      "answers": [
+        "Tanzania",
+        "Kenya",
+        "Ethiopia",
+        "Uganda"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "Which city sits on two continents, Europe and Asia?",
+      "answers": [
+        "Athens",
+        "Cairo",
+        "Istanbul",
+        "Moscow"
+      ],
+      "correct": 2,
+      "seconds": 20
+    }
+  ]
+}

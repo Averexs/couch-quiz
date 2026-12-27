@@ -1,0 +1,115 @@
+{
+  "title": "History",
+  "questions": [
+    {
+      "text": "In what year did the Berlin Wall fall?",
+      "answers": [
+        "1979",
+        "1985",
+        "1989",
+        "1991"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "In what year did World War II end?",
+      "answers": [
+        "1943",
+        "1947",
+        "1945",
+        "1950"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "Who was the first person to walk on the Moon?",
+      "answers": [
+        "Buzz Aldrin",
+        "Neil Armstrong",
+        "Yuri Gagarin",
+        "John Glenn"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "Who was the first woman to win a Nobel Prize?",
+      "answers": [
+        "Mother Teresa",
+        "Rosalind Franklin",
+        "Marie Curie",
+        "Florence Nightingale"
+      ],
+      "correct": 2,
+      "seconds": 20
+    },
+    {
+      "text": "Which volcano buried Pompeii in the year 79?",
+      "answers": [
+        "Vesuvius",
+        "Etna",
+        "Stromboli",
+        "Krakatoa"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "Which ship brought the Pilgrims to America in 1620?",
+      "answers": [
+        "Mayflower",
+        "Santa María",
+        "Endeavour",
+        "Golden Hind"
+      ],
+      "correct": 0,
+      "seconds": 20
+    },
+    {
+      "text": "Who was the main author of the US Declaration of Independence?",
+      "answers": [
+        "George Washington",
+        "Thomas Jefferson",
+        "Alexander Hamilton",
+        "James Madison"
+      ],
+      "correct": 1,
+      "seconds": 20
+    },
+    {
+      "text": "Which empire did Genghis Khan found?",
+      "answers": [
+        "Ottoman Empire",
+        "Persian Empire",
+        "Roman Empire",
+        "Mongol Empire"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "What was the picture-based writing of ancient Egypt called?",
+      "answers": [
+        "Cuneiform",
+        "Runes",
+        "Sanskrit",
+        "Hieroglyphs"
+      ],
+      "correct": 3,
+      "seconds": 20
+    },
+    {
+      "text": "Who introduced printing with movable metal type to Europe?",
+      "answers": [
+        "Johannes Gutenberg",
+        "Isaac Newton",
+        "Galileo Galilei",
+        "Martin Luther"
+      ],
+      "correct": 0,
+      "seconds": 20
+    }
+  ]
+}
