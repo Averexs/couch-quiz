@@ -34,6 +34,18 @@ test('full game', async (t) => {
   assert.equal((await call('GET', '/api/packs', null, 'nope')).status, 401);
   assert.equal((await call('POST', '/api/packs', { title: 'x', questions: [] })).status, 400);
   assert.equal((await fetch(`${base}/..%2fserver.js`)).status, 404);
+  for (const page of ['/', '/join/ABCD', '/edit', '/test']) {
+    const res = await fetch(base + page);
+    assert.equal(res.headers.get('cache-control'), 'no-cache');
+    const files = [...(await res.text()).matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map((m) => m[1]);
+    assert.equal(files.length, 2);
+    for (const f of files) {
+      assert.match(f, /^\/v\/[a-f0-9]{12}\//);
+      assert.match((await fetch(base + f)).headers.get('cache-control'), /immutable/);
+    }
+  }
+  assert.equal((await fetch(`${base}/v/abc123/tv.js`)).headers.get('cache-control'), 'no-store');
+  assert.equal((await fetch(`${base}/v/abc123/..%2f..%2fserver.js`)).status, 404);
   const q = { text: 'Pick B', answers: ['a', 'b'], correct: 1, seconds: 5 };
   const made = await (await call('POST', '/api/packs', { title: 'Mine', questions: [q, q] })).json();
 

@@ -1,5 +1,6 @@
 import http from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
@@ -16,6 +17,18 @@ const TYPES = {
   '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8',
 };
+
+// Pages load their scripts and styles from /v/<hash>/, and the hash changes with every release.
+// CDNs such as Cloudflare tell browsers to keep those files for hours, so a refresh alone could
+// otherwise leave a TV running an old version. Imports inside the scripts are relative and follow along.
+const VERSION = await (async () => {
+  const h = createHash('sha256');
+  for (const f of (await readdir(PUBLIC, { recursive: true })).sort()) {
+    const full = path.join(PUBLIC, f);
+    if ((await stat(full)).isFile()) h.update(f).update(await readFile(full));
+  }
+  return h.digest('hex').slice(0, 12);
+})();
 
 await packs.prepare(path.join(ROOT, 'packs'));
 
@@ -66,6 +79,8 @@ const server = http.createServer(async (req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'Method not allowed' });
 
     let file = decodeURIComponent(url.pathname);
+    const asked = file.match(/^\/v\/([a-f0-9]+)(\/.+)$/);
+    if (asked) file = asked[2];
     if (file === '/') file = '/tv.html';
     else if (file === '/edit') file = '/edit.html';
     else if (file === '/test') file = '/soundtest.html';
@@ -74,8 +89,12 @@ const server = http.createServer(async (req, res) => {
     if (!full.startsWith(PUBLIC + path.sep) || !(await stat(full).catch(() => null))?.isFile()) {
       return json(res, 404, { error: 'Not found' });
     }
-    res.writeHead(200, { 'content-type': TYPES[path.extname(full)] ?? 'application/octet-stream', 'cache-control': 'no-cache' });
-    res.end(await readFile(full));
+    const ext = path.extname(full);
+    const cache = asked?.[1] === VERSION ? 'public, max-age=31536000, immutable' : asked ? 'no-store' : 'no-cache';
+    res.writeHead(200, { 'content-type': TYPES[ext] ?? 'application/octet-stream', 'cache-control': cache });
+    let body = await readFile(full);
+    if (ext === '.html') body = body.toString().replace(/(src|href)="\/([\w-]+\.(?:js|css))"/g, `$1="/v/${VERSION}/$2"`);
+    res.end(body);
   } catch {
     if (!res.headersSent) json(res, 400, { error: 'Bad request' });
   }
